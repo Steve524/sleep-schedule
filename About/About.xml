@@ -4,9 +4,10 @@
   <author>Steven</author>
   <packageId>steven.sleepschedule</packageId>
   <modIconPath>SleepSchedule/Icon</modIconPath>
-  <modVersion>1.0.0</modVersion>
+  <modVersion>1.1.0</modVersion>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>Save named 24-hour schedules and apply them to colonists in one click.
 
@@ -27,7 +28,7 @@ Two places to keep presets
 - This colony: stored inside the save. Shared by everyone playing that colony.
 
 Multiplayer
-Supported. Each player has their own My library. Colony presets, applying a preset and the new-pawn default are synced. Load this mod after Multiplayer.
+Sync integration included; a two-client runtime/desync test has not been performed. Each player has their own My library. Colony presets, applying a preset and the new-pawn default are synced. Load this mod after Multiplayer.
 
 Requirements
 - Harmony (required).

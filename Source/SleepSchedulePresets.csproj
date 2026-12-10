@@ -1,67 +1,45 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Sleep Schedule Presets - build project.
+    Sleep Schedule Presets - RimWorld 1.7 build (net10.0, Waylith).
 
-    This references RimWorld's own managed DLLs directly (no NuGet needed), so it builds
-    offline. Adjust the three path properties below if your install lives elsewhere.
-    Output goes straight to ..\Assemblies\SleepSchedulePresets.dll.
+    References the installed game's DLLs directly; no NuGet packages are needed.
+    Output: ..\1.7\Assemblies\SleepSchedulePresets.dll
+    The 1.6 build in ..\1.6\Assemblies is a prebuilt net472 binary kept as-is.
 
-    Build with an SDK: dotnet build -c Release
-    Without an SDK: powershell -ExecutionPolicy Bypass -File .\build.ps1
+    Build (RimWorld closed): dotnet build -c Release
+    Other install: dotnet build -c Release -p:Game="<RimWorld folder>"
   -->
 
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>SleepSchedulePresets</AssemblyName>
     <RootNamespace>SleepSchedulePresets</RootNamespace>
-    <LangVersion>9.0</LangVersion>
+    <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
     <Deterministic>true</Deterministic>
-
-    <!-- Compile against the game's own framework assemblies rather than a NuGet targeting pack. -->
-    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
-    <NoStdLib>true</NoStdLib>
-    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
-    <ResolveNuGetPackages>false</ResolveNuGetPackages>
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
-    <OutputPath>..\Assemblies\</OutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <OutputPath>..\1.7\Assemblies\</OutputPath>
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
-    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
-  </PropertyGroup>
-
-  <!-- === Adjust these to match your machine if needed === -->
-  <PropertyGroup>
-    <RimWorldManaged>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed</RimWorldManaged>
-    <!-- Point MSBuild at the game's Mono framework folder so it needs no .NET Framework targeting pack. -->
-    <FrameworkPathOverride>$(RimWorldManaged)</FrameworkPathOverride>
-    <HarmonyDll>$(RimWorldManaged)\..\..\Mods\Harmony\1.6\Assemblies\0Harmony.dll</HarmonyDll>
-    <!-- Multiplayer.API is compile-time only; resolve the installed mod from the game path. -->
-    <MultiplayerApiDll>$(RimWorldManaged)\..\..\Mods\RimworldMP\Assemblies\0MultiplayerAPI.dll</MultiplayerApiDll>
+    <Game Condition="'$(Game)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</Game>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Framework assemblies (from the game's Mono runtime) -->
-    <Reference Include="mscorlib">      <HintPath>$(RimWorldManaged)\mscorlib.dll</HintPath>      <Private>false</Private></Reference>
-    <Reference Include="System">        <HintPath>$(RimWorldManaged)\System.dll</HintPath>        <Private>false</Private></Reference>
-    <Reference Include="System.Core">   <HintPath>$(RimWorldManaged)\System.Core.dll</HintPath>   <Private>false</Private></Reference>
-    <Reference Include="netstandard">   <HintPath>$(RimWorldManaged)\netstandard.dll</HintPath>   <Private>false</Private></Reference>
-
-    <!-- RimWorld + Unity -->
-    <Reference Include="Assembly-CSharp">                   <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>                   <Private>false</Private></Reference>
-    <Reference Include="UnityEngine">                       <HintPath>$(RimWorldManaged)\UnityEngine.dll</HintPath>                       <Private>false</Private></Reference>
-    <Reference Include="UnityEngine.CoreModule">            <HintPath>$(RimWorldManaged)\UnityEngine.CoreModule.dll</HintPath>            <Private>false</Private></Reference>
-    <Reference Include="UnityEngine.IMGUIModule">           <HintPath>$(RimWorldManaged)\UnityEngine.IMGUIModule.dll</HintPath>           <Private>false</Private></Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">   <HintPath>$(RimWorldManaged)\UnityEngine.TextRenderingModule.dll</HintPath>   <Private>false</Private></Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">     <HintPath>$(RimWorldManaged)\UnityEngine.InputLegacyModule.dll</HintPath>     <Private>false</Private></Reference>
+    <!-- RimWorld 1.7 + Waylith's Unity API shim -->
+    <Reference Include="Assembly-CSharp"> <HintPath>$(Game)\Assembly-CSharp.dll</HintPath> <Private>false</Private></Reference>
+    <Reference Include="UnityStubs">      <HintPath>$(Game)\UnityStubs.dll</HintPath>      <Private>false</Private></Reference>
 
     <!-- Harmony (required) and Multiplayer.API (optional, compile-time only) -->
-    <Reference Include="0Harmony">          <HintPath>$(HarmonyDll)</HintPath>          <Private>false</Private></Reference>
-    <Reference Include="0MultiplayerAPI">   <HintPath>$(MultiplayerApiDll)</HintPath>   <Private>false</Private></Reference>
+    <Reference Include="0Harmony">        <HintPath>$(Game)\Mods\Harmony\1.7\Assemblies\0Harmony.dll</HintPath>        <Private>false</Private></Reference>
+    <Reference Include="0MultiplayerAPI"> <HintPath>$(Game)\Mods\Multiplayer\1.7\Assemblies\0MultiplayerAPI.dll</HintPath> <Private>false</Private></Reference>
   </ItemGroup>
 
 </Project>
