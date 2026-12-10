@@ -83,6 +83,7 @@ The 1.6 build (`1.6/Assemblies`) is the last net472 binary, kept as-is; the proj
 | File | Purpose |
 |------|---------|
 | `About/About.xml` | Metadata, `steven.sleepschedule`, Harmony dependency, MP load order. |
+| `About/PublishedFileId.txt` | Steam Workshop item [3853737564](https://steamcommunity.com/sharedfiles/filedetails/?id=3853737564). |
 | `LoadFolders.xml` | Root content plus `1.6/` or `1.7/` per game version. |
 | `1.7/Assemblies/SleepSchedulePresets.dll` | Compiled mod for 1.7 (net10). |
 | `1.6/Assemblies/SleepSchedulePresets.dll` | Prebuilt mod for 1.6 (net472). |
