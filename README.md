@@ -2,7 +2,7 @@
 
 # Sleep Schedule
 
-Save named 24-hour schedules and apply them to colonists in RimWorld 1.6.
+Save named 24-hour schedules and apply them to colonists in RimWorld 1.6 and 1.7.
 Multiplayer integration uses deterministic commands; evidence so far is static review and compilation only.
 
 ---
@@ -40,7 +40,7 @@ An **orange outline** marks an unavailable assignment. It displays and applies a
 
 ## Requirements
 
-- RimWorld **1.6** (compiled against installed **1.6.4871**).
+- RimWorld **1.7** (built against installed **1.7.5028**) or **1.6** (unchanged prebuilt 1.6.4871 binary in `1.6/`).
 - **Harmony** (`brrainz.harmony`), loaded before this mod.
 - **Royalty** is optional. Meditation is available in the selector only with Royalty.
 - **Multiplayer** (`rwmt.Multiplayer`) is optional; load this mod after it when present.
@@ -64,21 +64,17 @@ An **orange outline** marks an unavailable assignment. It displays and applies a
 
 ## Building from source
 
-Close RimWorld first. `Source/SleepSchedulePresets.csproj` is SDK-style **net472**, C# **9.0**, and references the game's own Mono/Unity DLLs plus local Harmony and Multiplayer API. No NuGet packages or copied dependency DLLs are needed.
+Close RimWorld first. `Source/SleepSchedulePresets.csproj` targets **net10.0** for RimWorld 1.7 (Waylith). It references the installed game's `Assembly-CSharp.dll` and `UnityStubs.dll`, plus `Mods/Harmony/1.7` and `Mods/Multiplayer/1.7` API DLLs. No NuGet packages are needed.
 
-With a .NET SDK available, from `Source/`:
+From `Source/`:
 
 ```powershell
 dotnet build -c Release
 ```
 
-On this machine, MSBuild could not resolve `Microsoft.NET.Sdk`. The successful route is VS BuildTools' Roslyn compiler. From the mod root:
+Output: `1.7/Assemblies/SleepSchedulePresets.dll`. For another install, add `-p:Game="<RimWorld folder>"`.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\Source\build.ps1
-```
-
-The script reads the exact reference list from the project, prints its full compiler command, and writes `Assemblies/SleepSchedulePresets.dll`. For another install, pass `-RimWorldManaged '<game>\RimWorldWin64_Data\Managed'` and optionally `-BuildTools '<VS BuildTools folder>'`. Harmony and MP paths derive from the managed folder. For SDK builds, adjust the corresponding project properties or pass MSBuild properties.
+The 1.6 build (`1.6/Assemblies`) is the last net472 binary, kept as-is; the project no longer rebuilds it.
 
 ---
 
@@ -87,8 +83,9 @@ The script reads the exact reference list from the project, prints its full comp
 | File | Purpose |
 |------|---------|
 | `About/About.xml` | Metadata, `steven.sleepschedule`, Harmony dependency, MP load order. |
-| `LoadFolders.xml` | Root content for RimWorld 1.6. |
-| `Assemblies/SleepSchedulePresets.dll` | Compiled mod. |
+| `LoadFolders.xml` | Root content plus `1.6/` or `1.7/` per game version. |
+| `1.7/Assemblies/SleepSchedulePresets.dll` | Compiled mod for 1.7 (net10). |
+| `1.6/Assemblies/SleepSchedulePresets.dll` | Prebuilt mod for 1.6 (net472). |
 | `Source/SchedulePreset.cs` | Ordered hourly names, capture/apply/copy, normalization and serialization. |
 | `Source/SleepScheduleSettings.cs` | Global library, seeding latch and counter repair. |
 | `Source/SleepScheduleGameComponent.cs` | Colony presets, default snapshot and counter repair. |
@@ -98,5 +95,4 @@ The script reads the exact reference list from the project, prints its full comp
 | `Source/Startup.cs` | Harmony patches and seven starter presets. |
 | `Source/Patches/*` | Schedule button, pawn gizmo and new-tracker default hook. |
 | `Source/UI/*` | Manager, paint editor and shared preview helpers. |
-| `Source/build.ps1` | Direct Roslyn rebuild using project references. |
 | `Languages/English/Keyed/*` | All translated UI text. |
